@@ -1,0 +1,56 @@
+# ChoreWars (working name)
+
+<!-- Maintainer notes (stripped before Claude reads the file):
+     Keep under 200 lines. Add a line only if Claude cannot learn it from the code,
+     or after correcting the same mistake twice.
+     After Slice 0: fill in the Commands section with the real commands.
+     When the paid Apple account is bought (DL-21): delete the Apple bullet. -->
+
+Family chores points app. Expo (React Native) + Supabase. The owner, Johan, does not write code: he reviews specs, plans and PRs, and handles accounts, secrets and devices.
+
+## Source of truth
+
+- The six top-level files in `specs/` (`PRD.md`, `data-model.md`, `acceptance-criteria.md`, `decisions-and-risks.md`, `changelog.md`, `backlog.md`) are read-only copies. Never edit them; describe the change and Johan will make it.
+- Spec Kit output goes only in subfolders of `specs/`.
+- Before changing product behavior, read the matching requirement and its acceptance criteria. Name their IDs in tests and PRs.
+- Before implementing, read `.specify/memory/constitution.md`.
+- `backlog.md` items are not in scope.
+
+## Rules the code may not show yet
+
+- Scoring, week lock, daily cap, chore assignment, member limits and authorization live in the database/server layer. The client only displays.
+- Schema changes go through versioned migrations. No manual schema edits.
+- Every table has RLS, with a test proving cross-household access is denied.
+- Every user-facing string goes through i18n, in English and neutral Latin American Spanish.
+- Users include children. No new third-party SDK or service without Johan's approval in the plan, checked against PRIV-003 and PRIV-011.
+- "ChoreWars" is a placeholder name. Keep it in one config value.
+- Use dev builds, not Expo Go.
+- There is no paid Apple Developer account until the family prototype test passes (DL-21). Do not suggest buying it earlier. Free signing cannot use push notifications, universal links or Sign in with Apple.
+
+## Git and tracking
+
+- Linear is the only tracker. Do not use `/speckit.taskstoissues` or Spec Kit's git extension.
+- Use the Linear ticket's branch name exactly, and put the ticket ID in the PR title.
+- One PR per `tasks.md` phase or user story. Stop after opening it.
+
+## Commands
+
+Not set up yet (Slice 0). Add install, typecheck, lint, unit test, database test, single-test and run commands here.
+
+## Done means
+
+Typecheck, lint, unit tests and database tests pass, and you show the command output. If something could not be run, say so.
+
+## Secrets and accounts
+
+Never write a secret into the repo, chat, logs or fixtures. Give Johan the secret's name and where to enter it. Never create accounts or sign in for him.
+
+## Stop and ask when
+
+- A requirement is ambiguous, two spec files disagree, or a `[VERIFY]` item blocks the work.
+- A step needs a secret, account, paid plan, store console or physical device.
+- A check fails twice for the same reason.
+
+## Reporting to Johan
+
+Plain language, no filler. At each stop: what you did and what he must decide or check. For decisions, give 2-3 options, recommendation first, with pros, cons and confidence (high, moderate, low). For manual work, give numbered steps.
