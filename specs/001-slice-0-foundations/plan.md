@@ -157,7 +157,7 @@ dependencies; record that `expo-glass-effect` cannot be removed.
   the stored override (contracts/i18n.md). `intl-pluralrules` is imported before i18next.
 - **Home screen**: `src/app/index.tsx` shows the greeting and the language control (English,
   Español, and Pseudo in dev builds).
-- **Supabase**: `supabase/config.toml` (anonymous sign-ins off), one migration creating a tiny
+- **Supabase**: `supabase/config.jsonc` (anonymous sign-ins off), one migration creating a tiny
   `app_meta.schema_version()` function (no tables), pgTAP tests in `supabase/tests/database/`
   including the "every table has RLS" guard, a `health` Edge Function
   (contracts/health-function.md) with Deno tests.
@@ -208,7 +208,7 @@ src/
 __tests__/               # Jest tests (app, i18n parity, pseudo)
 .maestro/smoke.yaml      # end-to-end flow
 supabase/
-├── config.toml
+├── config.jsonc
 ├── migrations/<timestamp>_app_meta.sql
 ├── tests/database/*.sql # pgTAP
 └── functions/
