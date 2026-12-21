@@ -37,19 +37,19 @@ one place, and add typecheck, lint and unit-test tooling.
 
 **CI note**: CI does not exist yet; the PR shows local command output instead.
 
-- [ ] T001 Uninstall the template libraries listed under "Removed from the starter template" in plan.md (Dependency register) with `npm uninstall`, updating `package.json` and `package-lock.json`
-- [ ] T002 Delete template demo code and assets: `src/app/explore.tsx`, `src/components/`, `src/constants/`, `src/hooks/`, `src/global.css`, `scripts/reset-project.js`, and images in `assets/images/` not used by the app icon or Android adaptive icon
-- [ ] T003 Replace `app.json` with `app.config.ts`: single `APP_NAME = 'ChoreWars'` used for `name` and `extra.appName`; placeholder `ios.bundleIdentifier` and `android.package` constants; no `web` section; keep `owner`, `extra.eas.projectId`, `scheme`, icons, `typedRoutes`; no push, associated-domain or Sign in with Apple entries (S0-FR-005, S0-FR-006)
-- [ ] T004 Install `expo-dev-client` and `expo-build-properties` with `npx expo install`; set Android `minSdkVersion: 26` through the `expo-build-properties` plugin in `app.config.ts` (S0-FR-002, S0-FR-007, research R3)
-- [ ] T005 Ensure `.gitignore` excludes generated `ios/` and `android/` folders, `.env*`, and `.claude/settings.local.json`; add `.nvmrc` with `26`
-- [ ] T006 [P] Create `src/config/app.ts` exporting `appName` read from `expo-constants` (`extra.appName`)
-- [ ] T007 Replace `src/app/_layout.tsx` with a plain Expo Router `Stack` and `src/app/index.tsx` with a screen that shows only `appName` (no other text until Phase 4, principle 10)
-- [ ] T008 [P] Add lint and format: `npx expo lint` to generate `eslint.config.js` (`eslint-config-expo/flat`), then install `prettier`, `eslint-config-prettier`, `eslint-plugin-prettier`; add `eslint-plugin-prettier/recommended`, `.prettierrc`, `.prettierignore`; ignore `supabase/functions/`, `.specify/`, `ios/`, `android/` (research R7)
-- [ ] T009 [P] Add unit testing: install `jest`, `jest-expo`, `@types/jest`, `@testing-library/react-native`, `test-renderer`; `"jest": {"preset": "jest-expo"}` in `package.json`; add `jest` to `types` in `tsconfig.json` (research R6)
-- [ ] T010 Add `__tests__/home.test.tsx`: renders `src/app/index.tsx` and finds the app name (unit layer, S0-FR-020)
-- [ ] T011 Add `package.json` scripts `start` (`expo start --dev-client`), `typecheck`, `lint`, `format`, `test` per contracts/npm-scripts.md
-- [ ] T012 Update the Commands section of `CLAUDE.md` with the Phase 1 commands, and rewrite `AGENTS.md` so it matches the specs: no `eas update`/over-the-air updates (DL-31), local Xcode build for the iPhone (DL-21), npm only (DL-44), stop-and-ask rule for new libraries (principle 11) (S0-FR-061)
-- [ ] T013 Run `npx expo-doctor`, `npm run typecheck`, `npm run lint`, `npm test`; fix issues; paste the output into the PR description
+- [X] T001 Uninstall the template libraries listed under "Removed from the starter template" in plan.md (Dependency register) with `npm uninstall`, updating `package.json` and `package-lock.json`
+- [X] T002 Delete template demo code and assets: `src/app/explore.tsx`, `src/components/`, `src/constants/`, `src/hooks/`, `src/global.css`, `scripts/reset-project.js`, and images in `assets/images/` not used by the app icon or Android adaptive icon
+- [X] T003 Replace `app.json` with `app.config.ts`: single `APP_NAME = 'ChoreWars'` used for `name` and `extra.appName`; placeholder `ios.bundleIdentifier` and `android.package` constants; no `web` section; keep `owner`, `extra.eas.projectId`, `scheme`, icons, `typedRoutes`; no push, associated-domain or Sign in with Apple entries (S0-FR-005, S0-FR-006)
+- [X] T004 Install `expo-dev-client` and `expo-build-properties` with `npx expo install`; set Android `minSdkVersion: 26` through the `expo-build-properties` plugin in `app.config.ts` (S0-FR-002, S0-FR-007, research R3)
+- [X] T005 Ensure `.gitignore` excludes generated `ios/` and `android/` folders, `.env*`, and `.claude/settings.local.json`; add `.nvmrc` with `26`
+- [X] T006 [P] Create `src/config/app.ts` exporting `appName` read from `expo-constants` (`extra.appName`)
+- [X] T007 Replace `src/app/_layout.tsx` with a plain Expo Router `Stack` and `src/app/index.tsx` with a screen that shows only `appName` (no other text until Phase 4, principle 10)
+- [X] T008 [P] Add lint and format: `npx expo lint` to generate `eslint.config.js` (`eslint-config-expo/flat`), then install `prettier`, `eslint-config-prettier`, `eslint-plugin-prettier`; add `eslint-plugin-prettier/recommended`, `.prettierrc`, `.prettierignore`; ignore `supabase/functions/`, `.specify/`, `ios/`, `android/` (research R7)
+- [X] T009 [P] Add unit testing: install `jest`, `jest-expo`, `@types/jest`, `@testing-library/react-native`, `test-renderer`; `"jest": {"preset": "jest-expo"}` in `package.json`; add `jest` to `types` in `tsconfig.json` (research R6)
+- [X] T010 Add `__tests__/home.test.tsx`: renders `src/app/index.tsx` and finds the app name (unit layer, S0-FR-020)
+- [X] T011 Add `package.json` scripts `start` (`expo start --dev-client`), `typecheck`, `lint`, `format`, `test` per contracts/npm-scripts.md
+- [X] T012 Update the Commands section of `CLAUDE.md` with the Phase 1 commands, and rewrite `AGENTS.md` so it matches the specs: no `eas update`/over-the-air updates (DL-31), local Xcode build for the iPhone (DL-21), npm only (DL-44), stop-and-ask rule for new libraries (principle 11) (S0-FR-061)
+- [X] T013 Run `npx expo-doctor`, `npm run typecheck`, `npm run lint`, `npm test`; fix issues; paste the output into the PR description
 
 **Checkpoint**: the app builds with only approved libraries; typecheck, lint and unit test pass locally.
 

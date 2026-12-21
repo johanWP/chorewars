@@ -81,11 +81,21 @@ reporting; no device traffic to Expo services. PRIV-011: no ad SDK; purchase SDK
 
 ### Removed from the starter template
 
-`@expo/ui`, `expo-device`, `expo-font`, `expo-glass-effect`, `expo-image`, `expo-splash-screen`,
-`expo-symbols`, `expo-web-browser`, `react-dom`, `react-native-web`,
+Removed from our direct dependencies and from the app: `@expo/ui`, `expo-device`, `expo-image`,
+`expo-splash-screen`, `expo-symbols`, `expo-web-browser`, `react-dom`, `react-native-web`,
 `react-native-gesture-handler`, `react-native-reanimated`, `react-native-worklets`; the `web`
-section of `app.json`; the template's demo screens, components and assets. (`expo-font` stays
-available indirectly because Expo itself depends on it.)
+section of `app.json`; the template's demo screens, components and assets.
+
+Removed from our direct dependencies but **still in the app**, because they are hard dependencies
+of libraries we keep (corrected in JOH-156 after checking the installed packages):
+`expo-glass-effect` (required by `expo-router`; an Apple visual-effect module, no network calls)
+and `expo-font` (required by `expo`).
+
+`react-native-gesture-handler`, `react-native-reanimated`, `react-native-worklets` and `react-dom`
+are peers of Expo Router's own drawer and web-tab dependencies, and npm installs peers on its own.
+`.npmrc` sets `legacy-peer-deps=true` to keep them out (owner-approved, D4). Native libraries
+linked on iOS and Android after this: `expo`, `react-native-safe-area-context`,
+`react-native-screens`.
 
 ### Added — runtime (ships in the app)
 
@@ -111,6 +121,8 @@ available indirectly because Expo itself depends on it.)
 | jest, jest-expo, @types/jest | Unit test runner and Expo preset | Yes (Jest) |
 | @testing-library/react-native, test-renderer | Component tests (`test-renderer` is its required peer) | Yes (RNTL) |
 | eslint, eslint-config-expo, prettier, eslint-config-prettier, eslint-plugin-prettier | Lint and format | Yes (DL-43) |
+| @react-native/jest-preset | Required peer of `jest-expo`; must be added by hand because of `legacy-peer-deps` (D4) | No — approved (D4) |
+| eslint, pinned to version 9 | Version 10 crashes `eslint-plugin-react`, which Expo's lint config uses | Yes (DL-43) |
 | supabase (CLI, npm dev dependency) | Local Supabase, migrations, `supabase test db`; pins one CLI version for Mac and CI | Yes (Supabase, DL-42) |
 | Deno + `@std/assert` (Deno standard library) | Edge Function tests | Yes (DL-45) |
 | Maestro CLI (on the Mac) | End-to-end test | Yes (Maestro) |
@@ -131,6 +143,10 @@ GitHub's own secret scanning and push protection are also turned on (free for pu
 gitleaks (CI only), `test-renderer` (test-only peer).
 
 **D3. Android dev build through EAS cloud build** (research R5); local build documented as fallback.
+
+**D4 (JOH-156, 2026-12-21). Approved by the owner:** keep `.npmrc` with `legacy-peer-deps=true`
+(see the removal list above); add `@react-native/jest-preset` and pin ESLint to 9 as dev-only
+dependencies; record that `expo-glass-effect` cannot be removed.
 
 ## Design overview
 

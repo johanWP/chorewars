@@ -35,7 +35,23 @@ Family chores points app. Expo (React Native) + Supabase. The owner, Johan, does
 
 ## Commands
 
-Not set up yet (Slice 0). Add install, typecheck, lint, unit test, database test, single-test and run commands here.
+Node 26 (`nvm use` reads `.nvmrc`). npm only.
+
+| Task | Command |
+|---|---|
+| Install | `npm install` |
+| Typecheck | `npm run typecheck` |
+| Lint (ESLint + Prettier rules; fails on any warning) | `npm run lint` |
+| Format | `npm run format` |
+| Unit tests | `npm test` |
+| One test file | `npm test -- __tests__/home.test.tsx` |
+| One test by name | `npm test -- -t "shows the app name"` |
+| Start the dev server (for dev builds, not Expo Go) | `npm start` |
+| Project health check | `npx expo-doctor` |
+
+Database, Edge Function, device-build and end-to-end commands are added by the later Slice 0 phases.
+
+Adding a library: only after the owner approves it in the plan (PRD §8 rule 11). Use `npx expo install <package>`. `.npmrc` sets `legacy-peer-deps=true`, so npm does **not** install peer dependencies on its own: if a library needs a peer, add it by name and list it in the PR.
 
 ## Done means
 
