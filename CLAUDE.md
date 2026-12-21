@@ -66,6 +66,8 @@ Adding a library: only after the owner approves it in the plan (PRD §8 rule 11)
 
 Typecheck, lint, unit tests and database tests pass, and you show the command output. If something could not be run, say so.
 
+CI (`.github/workflows/ci.yml`) runs six checks on every PR: `typecheck`, `lint`, `unit`, `database`, `edge-functions` and `secrets`. All six must pass before a merge. Do not rename the jobs: branch protection refers to them by name.
+
 ## Secrets and accounts
 
 Never write a secret into the repo, chat, logs or fixtures. Give Johan the secret's name and where to enter it. Never create accounts or sign in for him.
