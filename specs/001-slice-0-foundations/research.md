@@ -125,7 +125,7 @@ marked **Unconfirmed** were not stated on any official page and are handled with
 
 ## R11. Anonymous sign-ins (DL-24)
 
-- **Decision**: set `enable_anonymous_sign_ins = false` explicitly in `supabase/config.toml` (also
+- **Decision**: set `"enable_anonymous_sign_ins": false` explicitly in `supabase/config.jsonc` (Supabase CLI 3.x writes `config.jsonc`, not `config.toml`) (also
   the default). For the dev project, the owner confirms the setting is off in the dashboard once,
   and the deploy workflow reads the project's auth settings through the Supabase Management API
   with the same access token and fails if anonymous sign-ins are on. The exact field name is

@@ -62,18 +62,18 @@ CI jobs in Phase 3 depend on this.
 
 **CI note**: CI does not exist yet; the PR shows local command output instead. Needs Docker running.
 
-- [ ] T014 Install the Supabase CLI as a dev dependency (`npm install -D supabase`) and run `npx supabase init`, creating `supabase/config.toml`; set `[auth] enable_anonymous_sign_ins = false` explicitly (S0-FR-042, research R11)
-- [ ] T015 Create migration `supabase/migrations/<timestamp>_app_meta.sql` with the schema `app_meta` and function `app_meta.schema_version()` as defined in data-model.md (`app_meta`, `app_meta.schema_version()`), in one transaction; do not add `app_meta` to the API's exposed schemas in `supabase/config.toml` (S0-FR-040)
-- [ ] T016 [P] Add pgTAP test `supabase/tests/database/app_meta.test.sql`: function exists, returns non-empty text, `anon` and `authenticated` cannot execute it (data-model.md `app_meta.schema_version()`)
-- [ ] T017 [P] Add pgTAP test `supabase/tests/database/rls_guard.test.sql`: fails if any table in an API-exposed schema lacks row-level security (constitution principle 4, data-model.md "pgTAP guard")
-- [ ] T018 [P] Create Edge Function `supabase/functions/health/index.ts` per contracts/health-function.md (exported handler; `GET` → 200 `{"ok":true}`, other methods → 405)
-- [ ] T019 Create `supabase/functions/deno.json` with a `test` task and the `@std/assert` import (DL-45)
-- [ ] T020 [P] Add `supabase/functions/tests/health/handler.test.ts` calling the handler directly
-- [ ] T021 Add `supabase/functions/tests/health/gateway.test.ts` calling `GET /functions/v1/health` on local Supabase per contracts/health-function.md, with URL and anon key read from environment variables (never hard-coded)
-- [ ] T022 Add `scripts/fn-test.sh` that exports the local URL and anon key from `supabase status -o env` and runs `deno task test`; add scripts `db:start`, `db:stop`, `db:reset`, `db:test`, `fn:test` to `package.json` per contracts/npm-scripts.md
-- [ ] T023 Exclude `supabase/functions/` from `tsconfig.json`, Jest (`testPathIgnorePatterns`) and ESLint, since it is Deno code
-- [ ] T024 Update `CLAUDE.md` Commands with the database and Edge Function commands and the Deno/Docker prerequisites
-- [ ] T025 Run `npm run db:start`, `npm run db:reset`, `npm run db:test`, `npm run fn:test`, plus Phase 1 checks; paste the output into the PR description
+- [X] T014 Install the Supabase CLI as a dev dependency (`npm install -D supabase`) and run `npx supabase init`, creating `supabase/config.jsonc` (this CLI version no longer writes `config.toml`); keep `"auth": {"enable_anonymous_sign_ins": false}` explicit (S0-FR-042, research R11)
+- [X] T015 Create migration `supabase/migrations/<timestamp>_app_meta.sql` with the schema `app_meta` and function `app_meta.schema_version()` as defined in data-model.md (`app_meta`, `app_meta.schema_version()`), in one transaction; do not add `app_meta` to the API's exposed schemas in `supabase/config.jsonc` (S0-FR-040)
+- [X] T016 [P] Add pgTAP test `supabase/tests/database/app_meta.test.sql`: function exists, returns non-empty text, `anon` and `authenticated` cannot execute it (data-model.md `app_meta.schema_version()`)
+- [X] T017 [P] Add pgTAP test `supabase/tests/database/rls_guard.test.sql`: fails if any table in an API-exposed schema lacks row-level security (constitution principle 4, data-model.md "pgTAP guard")
+- [X] T018 [P] Create Edge Function `supabase/functions/health/index.ts` per contracts/health-function.md (exported handler; `GET` → 200 `{"ok":true}`, other methods → 405)
+- [X] T019 Create `supabase/functions/deno.json` with a `test` task and the `@std/assert` import (DL-45)
+- [X] T020 [P] Add `supabase/functions/tests/health/handler.test.ts` calling the handler directly
+- [X] T021 Add `supabase/functions/tests/health/gateway.test.ts` calling `GET /functions/v1/health` on local Supabase per contracts/health-function.md, with URL and anon key read from environment variables (never hard-coded)
+- [X] T022 Add `scripts/fn-test.sh` that exports the local URL and anon key from `supabase status -o env` and runs `deno task test`; add scripts `db:start`, `db:stop`, `db:reset`, `db:test`, `fn:test` to `package.json` per contracts/npm-scripts.md
+- [X] T023 Exclude `supabase/functions/` from `tsconfig.json`, Jest (`testPathIgnorePatterns`) and ESLint, since it is Deno code
+- [X] T024 Update `CLAUDE.md` Commands with the database and Edge Function commands and the Deno/Docker prerequisites
+- [X] T025 Run `npm run db:start`, `npm run db:reset`, `npm run db:test`, `npm run fn:test`, plus Phase 1 checks; paste the output into the PR description
 
 **Checkpoint**: all four automated test layers except end-to-end pass locally.
 

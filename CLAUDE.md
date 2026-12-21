@@ -48,8 +48,17 @@ Node 26 (`nvm use` reads `.nvmrc`). npm only.
 | One test by name | `npm test -- -t "shows the app name"` |
 | Start the dev server (for dev builds, not Expo Go) | `npm start` |
 | Project health check | `npx expo-doctor` |
+| Start local Supabase (needs Docker running) | `npm run db:start` |
+| Stop local Supabase | `npm run db:stop` |
+| Recreate the local database from migrations | `npm run db:reset` |
+| Database tests (pgTAP) | `npm run db:test` |
+| One database test file | `npx supabase test db supabase/tests/database/app_meta.test.sql` |
+| Edge Function tests (Deno; local Supabase must be running) | `npm run fn:test` |
+| New migration | `npx supabase migration new <name>` |
 
-Database, Edge Function, device-build and end-to-end commands are added by the later Slice 0 phases.
+Database and Edge Function tests need Docker Desktop running and Deno installed (`brew install deno`). They only ever use local Supabase, never the dev project. The Supabase config file is `supabase/config.jsonc` (this CLI version no longer uses `config.toml`).
+
+Device-build and end-to-end commands are added by the last Slice 0 phase.
 
 Adding a library: only after the owner approves it in the plan (PRD §8 rule 11). Use `npx expo install <package>`. `.npmrc` sets `legacy-peer-deps=true`, so npm does **not** install peer dependencies on its own: if a library needs a peer, add it by name and list it in the PR.
 
