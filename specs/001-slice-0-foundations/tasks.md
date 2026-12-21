@@ -89,12 +89,12 @@ check cannot be merged (quickstart scenarios 2–3).
 **CI note**: this PR adds the workflow, so its own run is the first CI run; branch protection can
 only be turned on after it merges. Local output is shown as well.
 
-- [ ] T026 [US1] Create `.github/workflows/ci.yml` triggered on `pull_request` and `push` to `main` with no path filters (documentation-only PRs run every check), no secrets used by any job (S0-FR-032), read-only `permissions`, concurrency per branch, Node from `.nvmrc` with npm cache, and jobs `typecheck`, `lint`, `unit` per contracts/ci-checks.md
-- [ ] T027 [US1] Add the `database` job to `.github/workflows/ci.yml`: `supabase/setup-cli@v3` (version from lockfile), `supabase start` excluding services it does not need, `supabase test db`
-- [ ] T028 [US1] Add the `edge-functions` job to `.github/workflows/ci.yml`: `denoland/setup-deno@v2`, `supabase start` with the Edge runtime (if the started stack does not serve local functions, run `supabase functions serve` in the background first), `npm run fn:test`
-- [ ] T029 [US1] Add the `secrets` job to `.github/workflows/ci.yml` using `gitleaks/gitleaks-action` with full history checkout (S0-FR-033, research R12)
-- [ ] T030 [P] [US1] Write `docs/owner/branch-protection.md`: numbered steps to protect `main` (require a PR, require the six checks by job name, require branches up to date, block force pushes and deletion) and to turn on GitHub secret scanning and push protection (S0-FR-031)
-- [ ] T031 [US1] Update `CLAUDE.md` with the CI check names and the rule that all six must pass
+- [X] T026 [US1] Create `.github/workflows/ci.yml` triggered on `pull_request` and `push` to `main` with no path filters (documentation-only PRs run every check), no secrets used by any job (S0-FR-032), read-only `permissions`, concurrency per branch, Node from `.nvmrc` with npm cache, and jobs `typecheck`, `lint`, `unit` per contracts/ci-checks.md
+- [X] T027 [US1] Add the `database` job to `.github/workflows/ci.yml`: `supabase/setup-cli@v3` (version from lockfile), `supabase start` excluding services it does not need, `supabase test db`
+- [X] T028 [US1] Add the `edge-functions` job to `.github/workflows/ci.yml`: `denoland/setup-deno@v2`, `supabase start` with the Edge runtime (if the started stack does not serve local functions, run `supabase functions serve` in the background first), `npm run fn:test`
+- [X] T029 [US1] Add the `secrets` job to `.github/workflows/ci.yml` using `gitleaks/gitleaks-action` with full history checkout (S0-FR-033, research R12)
+- [X] T030 [P] [US1] Write `docs/owner/branch-protection.md`: numbered steps to protect `main` (require a PR, require the six checks by job name, require branches up to date, block force pushes and deletion) and to turn on GitHub secret scanning and push protection (S0-FR-031)
+- [X] T031 [US1] Update `CLAUDE.md` with the CI check names and the rule that all six must pass
 - [ ] T032 [US1] Owner: follow `docs/owner/branch-protection.md` after the PR merges. Agent then opens a throwaway PR with one deliberate failure per check (the secret-scan failure uses an obviously fake, generated token, never a real one), confirms each is blocked, notes the duration of a full passing run (under 15 minutes, S0-SC-001), records results in the Phase 3 Linear ticket, and closes the throwaway PR (S0-SC-002)
 
 **Checkpoint**: merge gate live; every later PR is checked by CI.

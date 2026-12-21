@@ -11,7 +11,14 @@ if ! command -v deno >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! status="$(npx --no-install supabase status -o env 2>/dev/null)"; then
+# Use the `supabase` command when it is on the PATH (CI), otherwise the one installed by npm.
+if command -v supabase >/dev/null 2>&1; then
+  supabase_cmd=(supabase)
+else
+  supabase_cmd=(npx --no-install supabase)
+fi
+
+if ! status="$("${supabase_cmd[@]}" status -o env 2>/dev/null)"; then
   echo "Local Supabase is not running. Start Docker, then run: npm run db:start" >&2
   exit 1
 fi
