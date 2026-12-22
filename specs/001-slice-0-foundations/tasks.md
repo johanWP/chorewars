@@ -119,7 +119,7 @@ in-app control switches it; the choice survives a restart (quickstart scenarios 
 - [X] T040 [P] [US2] Add `__tests__/pseudo.test.ts`: every key is about 30% longer, bracketed and marked (S0-FR-012)
 - [X] T041 [P] [US2] Add `__tests__/locale-resolution.test.ts`: `es-MX` and `es-AR` → `es`; `fr` → `en`; stored override wins; `pseudo` ignored outside dev builds (S0-FR-011)
 - [X] T042 [US2] Extend `__tests__/home.test.tsx`: pressing Español changes the greeting to Spanish
-- [ ] T043 [US2] Run all checks locally and in the iOS Simulator (`npx expo run:ios`); attach screenshots of EN, ES and Pseudo to the PR
+- [X] T043 [US2] Run all checks locally and in the iOS Simulator (`npx expo run:ios`); attach screenshots of EN, ES and Pseudo to the PR
 
 **Checkpoint**: bilingual home screen works in the Simulator; all CI checks green.
 
