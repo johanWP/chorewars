@@ -136,8 +136,8 @@ manual schema step (quickstart scenarios 4–5).
 - [X] T044 [P] [US3] Write `docs/owner/dev-supabase-setup.md`: numbered steps to create the Free dev project in us-east-1, confirm anonymous sign-ins are off, create the access token, and create GitHub environment `dev` with secrets `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` and variable `SUPABASE_PROJECT_ID`; how to resume a paused project (S0-FR-043, research R14)
 - [X] T045 [US3] Create `.github/workflows/deploy-dev-db.yml` per contracts/ci-checks.md: on push to `main` touching `supabase/migrations/**` or the workflow file itself (so merging this PR applies the Phase 2 migration), and on manual run; first step fails with a clear message if a secret or variable is missing; environment `dev`; no cancellation of in-progress runs; `supabase link`, `supabase db push --remote --dry-run`, `supabase db push --remote --yes` (S0-FR-041)
 - [X] T046 [US3] Create `scripts/check-anon-signins.sh`: read the dev project's auth settings through the Supabase Management API using `SUPABASE_ACCESS_TOKEN` (field name confirmed from the API reference) and exit non-zero if anonymous sign-ins are enabled; call it as the last step of `.github/workflows/deploy-dev-db.yml` (S0-FR-042)
-- [ ] T047 [US3] Owner: follow `docs/owner/dev-supabase-setup.md` before this PR merges
-- [ ] T048 [US3] After merge, confirm the `deploy-dev-db` run succeeded and its log lists the applied migration; record it in the Phase 5 Linear ticket (S0-SC-003)
+- [X] T047 [US3] Owner: follow `docs/owner/dev-supabase-setup.md` before this PR merges
+- [X] T048 [US3] After merge, confirm the `deploy-dev-db` run succeeded and its log lists the applied migration; record it in the Phase 5 Linear ticket (S0-SC-003)
 
 **Checkpoint**: migration pipeline live; anonymous sign-ins verified off locally and in dev.
 
@@ -150,14 +150,14 @@ flow; the Slice 0 exit criterion verified.
 
 **Independent Test**: quickstart scenarios 6–9 and 12–15.
 
-- [ ] T049 [US2] Create `eas.json` with a `development` profile (`developmentClient: true`, `distribution: "internal"`, Android APK) (research R5)
-- [ ] T050 [US2] Add `package.json` scripts `ios` (`expo run:ios`), `ios:device` (`expo run:ios --device`), `android:build` (`npx eas-cli build --profile development --platform android`), `e2e` (Maestro with analytics off) per contracts/npm-scripts.md
-- [ ] T051 [P] [US2] Add `.maestro/smoke.yaml`: launch the app, assert the English greeting, tap Español, assert the Spanish greeting (end-to-end layer, S0-FR-020)
-- [ ] T052 [P] [US2] Write `docs/owner/device-builds.md`: numbered steps for Android (EAS build, QR install, same Wi-Fi as the Mac, `npm start`), iOS Simulator, iPhone with the free Apple ID (Xcode account, Personal Team, Developer Mode, trusting the certificate), the 7-day reinstall command, Maestro and Java install, and troubleshooting (S0-FR-050 to S0-FR-053)
-- [ ] T053 [US2] Agent runs `npm run ios` and `npm run e2e` on the Mac; paste the Maestro output into the PR
+- [X] T049 [US2] Create `eas.json` with a `development` profile (`developmentClient: true`, `distribution: "internal"`, Android APK) (research R5)
+- [X] T050 [US2] Add `package.json` scripts `ios` (`expo run:ios`), `ios:device` (`expo run:ios --device`), `android:build` (`npx eas-cli build --profile development --platform android`), `e2e` (Maestro with analytics off) per contracts/npm-scripts.md
+- [X] T051 [P] [US2] Add `.maestro/smoke.yaml`: launch the app, assert the English greeting, tap Español, assert the Spanish greeting (end-to-end layer, S0-FR-020)
+- [X] T052 [P] [US2] Write `docs/owner/device-builds.md`: numbered steps for Android (EAS build, QR install, same Wi-Fi as the Mac, `npm start`), iOS Simulator, iPhone with the free Apple ID (Xcode account, Personal Team, Developer Mode, trusting the certificate), the 7-day reinstall command, Maestro and Java install, and troubleshooting (S0-FR-050 to S0-FR-053)
+- [X] T053 [US2] Agent runs `npm run ios` and `npm run e2e` on the Mac; paste the Maestro output into the PR
 - [ ] T054 [US2] Owner: install on the Android phone and the iPhone using `docs/owner/device-builds.md`, switch EN/ES on each, and confirm in the PR (S0-SC-004, S0-SC-005)
-- [ ] T055 [US4] Write `specs/001-slice-0-foundations/exit-check.md` recording each Slice 0 exit criterion with its evidence: CI run links, deploy run link, device confirmations, gitleaks result, empty diff of the six top-level spec files against commit `eabeaa9`, and `package.json` compared with the plan's dependency register (S0-SC-006, S0-SC-007)
-- [ ] T056 Update `CLAUDE.md` Commands with the device and end-to-end commands
+- [X] T055 [US4] Write `specs/001-slice-0-foundations/exit-check.md` recording each Slice 0 exit criterion with its evidence: CI run links, deploy run link, device confirmations, gitleaks result, empty diff of the six top-level spec files against commit `eabeaa9`, and `package.json` compared with the plan's dependency register (S0-SC-006, S0-SC-007)
+- [X] T056 Update `CLAUDE.md` Commands with the device and end-to-end commands
 
 **Checkpoint**: Slice 0 exit criterion met; owner signs off in the PR.
 
