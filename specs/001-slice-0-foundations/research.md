@@ -113,7 +113,7 @@ marked **Unconfirmed** were not stated on any official page and are handled with
 ## R10. Migrations to the dev project (rule 3)
 
 - **Decision**: a workflow on push to `main` (and manual run) does `supabase link --project-ref`,
-  `supabase db push --dry-run`, then `supabase db push --yes`. Secrets: `SUPABASE_ACCESS_TOKEN`,
+  `supabase db push --remote --dry-run`, then `supabase db push --remote --yes`. Secrets: `SUPABASE_ACCESS_TOKEN`,
   `SUPABASE_DB_PASSWORD`; project ref as a GitHub variable `SUPABASE_PROJECT_ID`.
 - **Failure behavior — Unconfirmed**: the docs say migrations apply in order and each is recorded
   only after it succeeds, but do not state transaction behavior. Mitigation: every migration is

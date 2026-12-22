@@ -24,6 +24,6 @@ environment `dev`.
 |---|---|---|
 | Check secrets | Fail with a clear message if any required secret or variable is missing | — |
 | Link | `supabase link --project-ref $SUPABASE_PROJECT_ID` | secrets `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`; variable `SUPABASE_PROJECT_ID` |
-| Preview | `supabase db push --dry-run` | same |
-| Apply | `supabase db push --yes` | same |
+| Preview | `supabase db push --remote --dry-run` | same |
+| Apply | `supabase db push --remote --yes` | same |
 | Verify | Read auth settings via the Management API; fail if anonymous sign-ins are on | `SUPABASE_ACCESS_TOKEN` |
