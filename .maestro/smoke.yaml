@@ -1,0 +1,20 @@
+# End-to-end smoke test (S0-FR-020, AC-088): the dev build opens and switches language.
+# Needs the app installed on a running simulator and the dev server started (`npm run ios`).
+# The app name is matched with ".*" so it stays in one place, app.config.ts.
+appId: com.johanwp.chorewars
+---
+- launchApp
+# A fresh install may show the developer menu introduction on top of the app.
+- tapOn:
+    text: 'Continue'
+    optional: true
+- tapOn:
+    text: 'Close'
+    optional: true
+# Start from a known language, whatever the device or an earlier run chose.
+- tapOn: 'English'
+- assertVisible: 'Welcome to .*'
+- tapOn: 'Español'
+- assertVisible: 'Te damos la bienvenida a .*'
+- tapOn: 'English'
+- assertVisible: 'Welcome to .*'

@@ -54,11 +54,15 @@ Node 26 (`nvm use` reads `.nvmrc`). npm only.
 | Database tests (pgTAP) | `npm run db:test` |
 | One database test file | `npx supabase test db supabase/tests/database/app_meta.test.sql` |
 | Edge Function tests (Deno; local Supabase must be running) | `npm run fn:test` |
+| Build and run in the iOS Simulator | `npm run ios` |
+| Build and install on the iPhone (also the 7-day reinstall) | `npm run ios:device` |
+| Android dev build in the cloud (EAS) | `npm run android:build` |
+| End-to-end test (Simulator app and dev server running) | `npm run e2e` |
 | New migration | `npx supabase migration new <name>` |
 
 Database and Edge Function tests need Docker Desktop running and Deno installed (`brew install deno`). They only ever use local Supabase, never the dev project. The Supabase config file is `supabase/config.jsonc` (this CLI version no longer uses `config.toml`).
 
-Device-build and end-to-end commands are added by the last Slice 0 phase.
+Device setup, including Maestro and Java, is in `docs/owner/device-builds.md`. CI does not run the end-to-end test.
 
 Adding a library: only after the owner approves it in the plan (PRD §8 rule 11). Use `npx expo install <package>`. `.npmrc` sets `legacy-peer-deps=true`, so npm does **not** install peer dependencies on its own: if a library needs a peer, add it by name and list it in the PR.
 
