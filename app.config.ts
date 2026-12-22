@@ -41,6 +41,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     'expo-router',
+    'expo-localization',
+    'expo-sqlite',
     // Android 8 (API 26) is the minimum in NFR-001; Expo SDK 58 alone allows API 24.
     ['expo-build-properties', { android: { minSdkVersion: 26 } }],
   ],

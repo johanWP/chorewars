@@ -1,0 +1,11 @@
+{
+  "home": {
+    "greeting": "Te damos la bienvenida a {{appName}}",
+    "languageLabel": "Idioma"
+  },
+  "language": {
+    "en": "English",
+    "es": "Español",
+    "pseudo": "Pseudo"
+  }
+}

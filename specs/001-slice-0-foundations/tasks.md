@@ -95,7 +95,7 @@ only be turned on after it merges. Local output is shown as well.
 - [X] T029 [US1] Add the `secrets` job to `.github/workflows/ci.yml` using `gitleaks/gitleaks-action` with full history checkout (S0-FR-033, research R12)
 - [X] T030 [P] [US1] Write `docs/owner/branch-protection.md`: numbered steps to protect `main` (require a PR, require the six checks by job name, require branches up to date, block force pushes and deletion) and to turn on GitHub secret scanning and push protection (S0-FR-031)
 - [X] T031 [US1] Update `CLAUDE.md` with the CI check names and the rule that all six must pass
-- [ ] T032 [US1] Owner: follow `docs/owner/branch-protection.md` after the PR merges. Agent then opens a throwaway PR with one deliberate failure per check (the secret-scan failure uses an obviously fake, generated token, never a real one), confirms each is blocked, notes the duration of a full passing run (under 15 minutes, S0-SC-001), records results in the Phase 3 Linear ticket, and closes the throwaway PR (S0-SC-002)
+- [X] T032 [US1] Owner: follow `docs/owner/branch-protection.md` after the PR merges. Agent then opens a throwaway PR with one deliberate failure per check (the secret-scan failure uses an obviously fake, generated token, never a real one), confirms each is blocked, notes the duration of a full passing run (under 15 minutes, S0-SC-001), records results in the Phase 3 Linear ticket, and closes the throwaway PR (S0-SC-002)
 
 **Checkpoint**: merge gate live; every later PR is checked by CI.
 
@@ -109,16 +109,16 @@ and a dev-only pseudo-locale.
 **Independent Test**: in the iOS Simulator, the greeting follows the device language and the
 in-app control switches it; the choice survives a restart (quickstart scenarios 10–11).
 
-- [ ] T033 [US2] Install `expo-localization`, `i18next`, `react-i18next`, `intl-pluralrules`, `expo-sqlite` with `npx expo install` (approved, plan D2)
-- [ ] T034 [P] [US2] Create `src/i18n/en.json` and `src/i18n/es.json` with the keys in contracts/i18n.md (data-model.md "Translation catalogs"; Spanish neutral Latin American)
-- [ ] T035 [P] [US2] Create `src/i18n/pseudo.ts` generating the pseudo catalog from English (data-model.md "Translation catalogs", Pseudo row)
-- [ ] T036 [P] [US2] Create `src/i18n/types.d.ts` declaring i18next `CustomTypeOptions` from `en.json` (typed keys)
-- [ ] T037 [US2] Create `src/i18n/index.ts`: import `intl-pluralrules` first; initialize i18next; resolve the language per contracts/i18n.md; read and write the override with `expo-sqlite/kv-store` (data-model.md "Language preference": key `settings.language`, values `en`/`es`/`pseudo`; `pseudo` honored only when `__DEV__`)
-- [ ] T038 [US2] Update `src/app/_layout.tsx` to load `src/i18n/index.ts` before rendering, and `src/app/index.tsx` to show `home.greeting` and a language control (English, Español, Pseudo in dev builds) with accessibility labels and touch targets of at least 44 pt
-- [ ] T039 [P] [US2] Add `__tests__/i18n-parity.test.ts`: `es.json` has exactly the keys of `en.json` (S0-FR-014)
-- [ ] T040 [P] [US2] Add `__tests__/pseudo.test.ts`: every key is about 30% longer, bracketed and marked (S0-FR-012)
-- [ ] T041 [P] [US2] Add `__tests__/locale-resolution.test.ts`: `es-MX` and `es-AR` → `es`; `fr` → `en`; stored override wins; `pseudo` ignored outside dev builds (S0-FR-011)
-- [ ] T042 [US2] Extend `__tests__/home.test.tsx`: pressing Español changes the greeting to Spanish
+- [X] T033 [US2] Install `expo-localization`, `i18next`, `react-i18next`, `intl-pluralrules`, `expo-sqlite` with `npx expo install` (approved, plan D2)
+- [X] T034 [P] [US2] Create `src/i18n/en.json` and `src/i18n/es.json` with the keys in contracts/i18n.md (data-model.md "Translation catalogs"; Spanish neutral Latin American)
+- [X] T035 [P] [US2] Create `src/i18n/pseudo.ts` generating the pseudo catalog from English (data-model.md "Translation catalogs", Pseudo row)
+- [X] T036 [P] [US2] Create `src/i18n/types.d.ts` declaring i18next `CustomTypeOptions` from `en.json` (typed keys)
+- [X] T037 [US2] Create `src/i18n/index.ts`: import `intl-pluralrules` first; initialize i18next; resolve the language per contracts/i18n.md; read and write the override with `expo-sqlite/kv-store` (data-model.md "Language preference": key `settings.language`, values `en`/`es`/`pseudo`; `pseudo` honored only when `__DEV__`)
+- [X] T038 [US2] Update `src/app/_layout.tsx` to load `src/i18n/index.ts` before rendering, and `src/app/index.tsx` to show `home.greeting` and a language control (English, Español, Pseudo in dev builds) with accessibility labels and touch targets of at least 44 pt
+- [X] T039 [P] [US2] Add `__tests__/i18n-parity.test.ts`: `es.json` has exactly the keys of `en.json` (S0-FR-014)
+- [X] T040 [P] [US2] Add `__tests__/pseudo.test.ts`: every key is about 30% longer, bracketed and marked (S0-FR-012)
+- [X] T041 [P] [US2] Add `__tests__/locale-resolution.test.ts`: `es-MX` and `es-AR` → `es`; `fr` → `en`; stored override wins; `pseudo` ignored outside dev builds (S0-FR-011)
+- [X] T042 [US2] Extend `__tests__/home.test.tsx`: pressing Español changes the greeting to Spanish
 - [ ] T043 [US2] Run all checks locally and in the iOS Simulator (`npx expo run:ios`); attach screenshots of EN, ES and Pseudo to the PR
 
 **Checkpoint**: bilingual home screen works in the Simulator; all CI checks green.
