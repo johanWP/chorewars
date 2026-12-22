@@ -1,3 +1,6 @@
+// Sets up translations before any screen renders.
+import '@/i18n';
+
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useColorScheme } from 'react-native';
 
